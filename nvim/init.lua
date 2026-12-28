@@ -166,11 +166,6 @@ require('telescope').setup{
 -- NEOTREE CONFIGURATION
 require('neo-tree').setup({
     default_component_configs = {
-        icon = {
-            folder_closed = " ",
-            folder_open = " ",
-            folder_empty = " ",
-        },
         git_status = {
             symbols = {
                 added = "+",
@@ -197,19 +192,22 @@ require('neo-tree').setup({
 require("gitsigns").setup({
     signcolumn = true,
 })
-vim.opt.signcolumn = "yes:1"
 
 -- WINDOW AUTOCONFIG
 vim.api.nvim_create_autocmd("VimEnter", {
     callback = function()
 	    --Setup sizing on neotree window
 	    vim.cmd("Neotree toggle")
+        vim.api.nvim_set_hl(0, "NeoTreeIndentMarker", {
+            link = "Normal",
+        })
 	    vim.cmd("vertical resize 40")
 	    vim.cmd("wincmd l") -- move back to main code window.
 
 	    -- Setup terminal on bottom window
 	    vim.cmd("split")
         vim.cmd("set number") -- Set the number AFTER split so that the top window is the only one with line numbers.
+        vim.opt.signcolumn = "yes:1"
 	    vim.cmd("wincmd j")
 	    vim.cmd("term")
 	    vim.cmd("resize 20")
