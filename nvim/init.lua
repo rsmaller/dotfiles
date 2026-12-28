@@ -167,9 +167,9 @@ require('telescope').setup{
 require('neo-tree').setup({
     default_component_configs = {
         icon = {
-            folder_closed = "",
-            folder_open = "",
-            folder_empty = "",
+            folder_closed = " ",
+            folder_open = " ",
+            folder_empty = " ",
         },
         git_status = {
             symbols = {
@@ -194,7 +194,10 @@ require('neo-tree').setup({
 }) 
 
 -- GITSIGNS
-require("gitsigns").setup()
+require("gitsigns").setup({
+    signcolumn = true,
+})
+vim.opt.signcolumn = "yes:1"
 
 -- WINDOW AUTOCONFIG
 vim.api.nvim_create_autocmd("VimEnter", {
@@ -214,14 +217,4 @@ vim.api.nvim_create_autocmd("VimEnter", {
     end
 })
 
--- I wasn't actually using treesitter. Oops!
--- supported_langs = { 'zig', 'python', 'c', 'java', 'rust', 'javascript' }
--- vim.api.nvim_create_autocmd('FileType', {
---     pattern = supported_langs,
---     callback = function(file_args)
---         local ok, err = pcall(vim.treesitter.start, file_args.buf)
---         if not ok then 
---             vim.notify(err, vim.log.levels.ERROR)
---         end
---     end
--- })
+
