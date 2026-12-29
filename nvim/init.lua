@@ -22,6 +22,7 @@ vim.keymap.set('n', '<leader>ds', vim.diagnostic.open_float, { desc = 'Show diag
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 require("config.lazy").setup()
+require("config.diag")
 
 -- KEYBINDS FOR FIXING UNESCAPABLE TERMINAL
 vim.g.neo_autorefresh = true
