@@ -20,20 +20,19 @@ vim.g.mapleader = " "
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
 vim.keymap.set('n', '<leader>ds', vim.diagnostic.open_float, { desc = 'Show diagnostics' })
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+vim.g.neo_autorefresh = true
 
+-- LAZY.NVIM
 require("config.lazy").setup()
 require("config.diag")
 
--- KEYBINDS FOR FIXING UNESCAPABLE TERMINAL
-vim.g.neo_autorefresh = true
+-- JAVA
 
 -- RUST FORMATTING AND CONFIGURATION
-vim.lsp.config['rust-analyzer'] = {
-	cmd = { 'rust-analyzer' },
-	filetypes = { 'rust' },
-}
 vim.lsp.enable('rust-analyzer')
 
+-- JS FORMATTING AND CONFIGURATION
+vim.lsp.enable('ts_ls');
 
 -- C FORMATTING AND CONFIGURATION
 vim.lsp.config['clangd'] = {
@@ -48,7 +47,7 @@ vim.lsp.enable('clangd')
 
 -- PYTHON FORMATTING AND CONFIGURATION
 vim.lsp.config['ruff'] = {
-    cmd = { '/home/ryan/.local/bin/ruff', 'server' },
+    cmd = { 'ruff', 'server' },
     filetypes = { 'python' },
     root_markers = {
         'pyproject.toml',
@@ -59,23 +58,12 @@ vim.lsp.config['ruff'] = {
 vim.lsp.enable('ruff')
 
 -- ZLS FORMATTING AND CONFIGURATION
--- don't show parse errors in a separate window
 vim.g.zig_fmt_parse_errors = 0
--- disable format-on-save from `ziglang/zig.vim`
 vim.g.zig_fmt_autosave = 0
--- enable  format-on-save from vim.lsp + ZLS
-
 vim.lsp.config['zls'] = {
-  -- Set to 'zls' if `zls` is in your PATH
   cmd = { 'zls' },
   filetypes = { 'zig' },
   root_markers = { 'build.zig' },
-  -- There are two ways to set config options:
-  --   - edit your `zls.json` that applies to any editor that uses ZLS
-  --   - set in-editor config options with the `settings` field below.
-  --
-  -- Further information on how to configure ZLS:
-  -- https://zigtools.org/zls/configure/
   settings = {
     zls = vim.empty_dict(),
   },
@@ -83,40 +71,21 @@ vim.lsp.config['zls'] = {
 vim.lsp.enable('zls')
 
 -- VSCODE THEME CONFIGURATION
--- For dark theme (neovim's default)
 vim.o.background = 'dark'
 local c = require('vscode.colors').get_colors()
 require('vscode').setup({
     -- Alternatively set style in setup
     -- style = 'light'
-
-    -- Enable transparent background
     transparent = true,
-
-    -- Enable italic comment
     italic_comments = true,
-
-    -- Enable italic inlay type hints
     italic_inlayhints = true,
-
-    -- Underline `@markup.link.*` variants
     underline_links = true,
-
-    -- Disable nvim-tree background color
     disable_nvimtree_bg = true,
-
-    -- Apply theme colors to terminal
     terminal_colors = true,
-
-    -- Override colors (see ./lua/vscode/colors.lua)
     color_overrides = {
         vscLineNumber = '#FFFFFF',
     },
-
-    -- Override highlight groups (see ./lua/vscode/theme.lua)
     group_overrides = {
-        -- this supports the same val table as vim.api.nvim_set_hl
-        -- use colors from this colorscheme by requiring vscode.colors!
         Cursor = { fg=c.vscDarkBlue, bg=c.vscLightGreen, bold=true },
     }
 })
