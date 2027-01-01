@@ -26,49 +26,13 @@ vim.g.neo_autorefresh = true
 require("config.lazy").setup()
 require("config.diag")
 
--- JAVA
-
--- RUST FORMATTING AND CONFIGURATION
-vim.lsp.enable('rust-analyzer')
-
--- JS FORMATTING AND CONFIGURATION
-vim.lsp.enable('ts_ls');
-
--- C FORMATTING AND CONFIGURATION
-vim.lsp.config['clangd'] = {
-    cmd = { 'clangd' },
-    filetypes = { 'c', 'cpp' },
-    root_markers = {
-        'Makefile',
-        'makefile'
-    }
-}
-vim.lsp.enable('clangd')
-
--- PYTHON FORMATTING AND CONFIGURATION
-vim.lsp.config['ruff'] = {
-    cmd = { 'ruff', 'server' },
-    filetypes = { 'python' },
-    root_markers = {
-        'pyproject.toml',
-        '__init__.py',
-        '.git',
-    }
-}
-vim.lsp.enable('ruff')
+-- MASON
+require("mason").setup()
+require("mason-lspconfig").setup()
 
 -- ZLS FORMATTING AND CONFIGURATION
-vim.g.zig_fmt_parse_errors = 0
+vim.g.zig_fmt_parse_errors = 0 -- Prevent auto-formatting.
 vim.g.zig_fmt_autosave = 0
-vim.lsp.config['zls'] = {
-  cmd = { 'zls' },
-  filetypes = { 'zig' },
-  root_markers = { 'build.zig' },
-  settings = {
-    zls = vim.empty_dict(),
-  },
-}
-vim.lsp.enable('zls')
 
 -- VSCODE THEME CONFIGURATION
 vim.o.background = 'dark'
