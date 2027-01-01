@@ -10,6 +10,8 @@ vim.cmd('set shiftwidth=4')
 vim.cmd('set softtabstop=4')
 vim.cmd("set autoread")
 vim.cmd("set nowrap")
+vim.cmd("set splitright")
+vim.cmd("set splitbelow")
 vim.api.nvim_create_autocmd({"FocusGained", "BufEnter"}, {
     command = "if mode() != 'c' | checktime | endif",
     pattern = "*",
@@ -17,8 +19,17 @@ vim.api.nvim_create_autocmd({"FocusGained", "BufEnter"}, {
 
 -- KEYMAP
 vim.g.mapleader = " " 
+-- Normal mode keybinds
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
 vim.keymap.set('n', '<leader>ds', vim.diagnostic.open_float, { desc = 'Show diagnostics' })
+vim.keymap.set('n', '<leader>h', "<C-w>h", { desc = 'Move left window' })
+vim.keymap.set('n', '<leader>j', "<C-w>j", { desc = 'Move down window' })
+vim.keymap.set('n', '<leader>l', "<C-w>l", { desc = 'Move right window' })
+vim.keymap.set('n', '<leader>k', "<C-w>k", { desc = 'Move up window' })
+vim.keymap.set('n', '<leader>q', "<cmd>q<CR>", { desc = 'Close window' })
+vim.keymap.set('n', '<leader>ws', "<cmd>split<CR>", { desc = 'Open window stacked vertically' })
+vim.keymap.set('n', '<leader>wh', "<cmd>vsplit<CR>", { desc = 'Open window stacked horizontally' })
+-- Terminal mode keybinds
 vim.keymap.set('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 vim.g.neo_autorefresh = true
 
@@ -147,12 +158,11 @@ vim.api.nvim_create_autocmd("VimEnter", {
 
 	    -- Setup terminal on bottom window
 	    vim.cmd("split")
-        vim.cmd("set number") -- Set the number AFTER split so that the top window is the only one with line numbers.
-        vim.opt.signcolumn = "yes:1"
-	    vim.cmd("wincmd j")
 	    vim.cmd("term")
 	    vim.cmd("resize 20")
 	    vim.cmd("wincmd k")
+        vim.cmd("set number") -- Set the number AFTER split so that the top window is the only one with line numbers.
+        vim.opt.signcolumn = "yes:1"
     end
 })
 
