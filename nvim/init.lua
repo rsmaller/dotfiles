@@ -33,30 +33,36 @@ require("mason-lspconfig").setup()
 -- ZLS FORMATTING AND CONFIGURATION
 vim.g.zig_fmt_parse_errors = 0 -- Prevent auto-formatting.
 vim.g.zig_fmt_autosave = 0
-
--- VSCODE THEME CONFIGURATION
-vim.o.background = 'dark'
-local c = require('vscode.colors').get_colors()
-require('vscode').setup({
-    -- Alternatively set style in setup
-    -- style = 'light'
-    transparent = true,
-    italic_comments = true,
-    italic_inlayhints = true,
-    underline_links = true,
-    disable_nvimtree_bg = true,
-    terminal_colors = true,
-    color_overrides = {
-        vscLineNumber = '#FFFFFF',
-    },
-    group_overrides = {
-        Cursor = { fg=c.vscDarkBlue, bg=c.vscLightGreen, bold=true },
-    }
+vim.lsp.config("zls", { -- Workaround for semantic highlighting artifact.
+    on_attach = function(client, bufnr)
+        vim.defer_fn(function() vim.lsp.semantic_tokens.force_refresh(bufnr) end, 50)
+    end
 })
-require('vscode').load()
+-- VSCODE THEME CONFIGURATION
+-- vim.o.background = 'dark'
+-- local c = require('vscode.colors').get_colors()
+-- require('vscode').setup({
+--     -- Alternatively set style in setup
+--     -- style = 'light'
+--     transparent = true,
+--     italic_comments = true,
+--     italic_inlayhints = true,
+--     underline_links = true,
+--     disable_nvimtree_bg = true,
+--     terminal_colors = true,
+--     color_overrides = {
+--         vscLineNumber = '#FFFFFF',
+--     },
+--     group_overrides = {
+--         Cursor = { fg=c.vscDarkBlue, bg=c.vscLightGreen, bold=true },
+--     }
+-- })
+-- require('vscode').load()
+--
+-- -- load the theme without affecting devicon colors.
+-- vim.cmd.colorscheme "vscode"
 
--- load the theme without affecting devicon colors.
-vim.cmd.colorscheme "vscode"
+vim.cmd.colorscheme "tokyonight-storm"
 
 -- TELESCOPE CONFIGURATION
 local builtin = require('telescope.builtin')
