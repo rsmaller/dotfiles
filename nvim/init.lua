@@ -10,15 +10,25 @@ vim.cmd('set shiftwidth=4')
 vim.cmd('set softtabstop=4')
 vim.cmd("set autoread")
 vim.cmd("set nowrap")
-vim.cmd("set splitright")
+vim.cmd("set splitright") 
 vim.cmd("set splitbelow")
+vim.cmd("set shelltemp")
+vim.cmd("set shellslash")
 vim.api.nvim_create_autocmd({"FocusGained", "BufEnter"}, {
     command = "if mode() != 'c' | checktime | endif",
     pattern = "*",
 })
 
+-- Fixes for Bash
+vim.opt.shell = 'bash'
+vim.opt.shellcmdflag = '-c'
+vim.opt.shellquote = ''
+vim.opt.shellxquote = ''
+vim.opt.grepprg = 'rg --vimgrep'
+vim.opt.grepformat = '%f:%l:%c:%m'
+
 -- KEYMAP
-vim.g.mapleader = " " 
+vim.g.mapleader = " "
 -- Normal mode keybinds
 vim.keymap.set('n', 'gd', vim.lsp.buf.definition, { desc = 'Go to definition' })
 vim.keymap.set('n', '<leader>ds', vim.diagnostic.open_float, { desc = 'Show diagnostics' })
